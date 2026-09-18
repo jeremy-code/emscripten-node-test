@@ -1,14 +1,16 @@
 Module["instantiateWasm"] = async (imports, successCallback) => {
   wasmBinaryFile ??= findWasmBinary();
   var url = require("node:url");
-  var nodeBinaryFile = isFileURI(wasmBinaryFile)
-    ? url.fileURLToPath(wasmBinaryFile)
+  var stream = require("node:stream");
+  var nodeBinaryFile =
+    isFileURI(wasmBinaryFile) ?
+      url.fileURLToPath(wasmBinaryFile)
     : wasmBinaryFile;
-  var response = fs.openAsBlob(nodeBinaryFile).then(
-    (blob) =>
-      new Response(blob.stream(), {
-        headers: { "Content-Type": "application/wasm" },
-      }),
+  var response = new Response(
+    stream.Readable.toWeb(fs.createReadStream(nodeBinaryFile)),
+    {
+      headers: { "Content-Type": "application/wasm" },
+    },
   );
   const { instance, module } = await WebAssembly.instantiateStreaming(
     response,
