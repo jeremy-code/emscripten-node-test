@@ -1,0 +1,22 @@
+{
+  "name": "emscripten-node-test",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:trace": "node --trace-event-categories v8,v8.wasm,node,node.async_hooks src/index.js",
+    "build": "./scripts/build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.4.2",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.4.2",
+  "type": "module"
+}
