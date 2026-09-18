@@ -47,5 +47,5 @@ int create_image()
 
   free(out_buffer);
 
-  return EXIT_SUCCESS;
+  return out_size;
 }
